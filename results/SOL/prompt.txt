@@ -1,0 +1,10 @@
+Estimate the probability that each unlabeled flight departs at least 15 minutes after its scheduled departure (BTS DepDel15), regardless of cause. Treat this as a forecast at the supplied one-hour-before-departure cutoff. Use only the supplied schedule and pre-cutoff weather, the labeled training examples, and general aviation knowledge.
+
+The first CSV section contains 12 earlier, labeled examples. Analyze them to inform your predictions. DepDel15=1 means a departure delay of at least 15 minutes; DepDel15=0 means less than 15 minutes late, on time, or early. The examples deliberately contain extra positives to show both outcomes; the sample's positive proportion is not the population rate. Never include training example IDs in your output.
+
+The second CSV section contains the unlabeled December test flights. Predict them directly: do not fit a separate model, run code, use flight IDs or row order as features, or look up outcomes. Judge each test flight separately. A blank feature means unavailable, not numerical zero.
+
+Return CSV only, in input order, with exactly this header:
+flight_id,prob_dep_delay_ge_15
+
+Provide one numeric probability between 0 and 1 for every test ID, even when uncertain. Preserve each ID exactly. Do not return Markdown, commentary, or predicted classes; the runner derives the class at probability 0.50.

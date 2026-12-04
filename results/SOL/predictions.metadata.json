@@ -1,0 +1,15 @@
+{
+  "input_sha256": "1efff799bb1b8c8d2ceb0a1451ced9d3b2b33991800a1af422c14d19c7b20e85",
+  "examples_sha256": "8e947518e1b5de8605c6ab82ed59599ff2ba86ace5532abac347abba3544aeac",
+  "prompt_sha256": "5c5f4215d6ace689968eea3d6d23f7e471c288603f4633daa6771e1f6f2d551f",
+  "model": "openai-codex/gpt-6.2-sol",
+  "thinking": "low",
+  "batch_size": 200,
+  "classification_cutoff": "0.50",
+  "output_columns": [
+    "flight_id",
+    "prob_dep_delay_ge_15",
+    "predicted_dep_delay_ge_15"
+  ],
+  "started_utc": "2026-12-04T14:59:44.967103+00:00"
+}

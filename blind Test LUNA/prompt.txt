@@ -1,8 +1,0 @@
-Run a blind prediction test on the flight records in the supplied CSV batch. For each record, estimate the probability that the flight departs at least 15 minutes after scheduled departure, regardless of cause (BTS DepDel15).
-
-Judge each flight separately using only the schedule and weather values on its row and general aviation knowledge. The weather features are as of one hour before scheduled departure. Blank values are missing, not zero. Do not look up actual outcomes, use the order or IDs as predictors, fit a model, or apply a scripted scoring rule. Do not derive a probability for one flight from other flights in the batch.
-
-Return only CSV text, without Markdown, comments, or a summary. Use this exact header:
-flight_id,prob_dep_delay_ge_15
-
-Return exactly one row for every supplied input row, in the same order, preserving its flight ID and supplying a numeric probability between 0 and 1. Do not skip uncertain flights and do not stop partway through the supplied batch. The runner, not the model, converts probabilities to a 0/1 class using a 0.50 cutoff.
