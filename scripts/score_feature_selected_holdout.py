@@ -59,12 +59,14 @@ def main():
     args = parser.parse_args()
     predictions = {name: read_predictions(path) for name, path in (("ML", args.ml), ("Sol", args.sol), ("Luna", args.luna))}
     labels = read_key(args.key)  # not read until every frozen prediction file is complete
-    print(f"{'Model':<8} {'Avg precision':>14} {'F1 @ 0.50':>10} {'Precision':>10} {'Recall':>10}")
+    print(f"{'Model':<8} {'Avg precision':>14} {'Binary F1 @ 0.50':>16} {'Macro F1 @ 0.50':>15} "
+          f"{'Precision @ 0.50':>16} {'Recall @ 0.50':>13}")
     for name, (probabilities, classes) in predictions.items():
         print(f"{name:<8} {average_precision_score(labels, probabilities):14.4f} "
-              f"{f1_score(labels, classes, zero_division=0):10.4f} "
-              f"{precision_score(labels, classes, zero_division=0):10.4f} "
-              f"{recall_score(labels, classes, zero_division=0):10.4f}")
+              f"{f1_score(labels, classes, average='binary', zero_division=0):16.4f} "
+              f"{f1_score(labels, classes, average='macro', zero_division=0):15.4f} "
+              f"{precision_score(labels, classes, zero_division=0):16.4f} "
+              f"{recall_score(labels, classes, zero_division=0):13.4f}")
 
 
 if __name__ == "__main__":
