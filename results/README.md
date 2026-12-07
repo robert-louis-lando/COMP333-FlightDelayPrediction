@@ -1,13 +1,8 @@
 # LLM results archive
 
-| Run | Sol | Luna |
-| --- | --- | --- |
-| `FNL` — December pre-departure holdout | [SOL/FNL](SOL/FNL/) | [LUNA/FNL](LUNA/FNL/) |
-| `FSL` — feature-selected notebook holdout | [SOL/FSL](SOL/FSL/) | [LUNA/FSL](LUNA/FSL/) |
+This archive contains the feature-selected notebook holdout (`FSL`): [Sol's run](SOL/FSL/) and [Luna's run](LUNA/FSL/).
 
-See the [feature-selected comparison summary](feature_selected_comparison.md) for the ML, Sol, and Luna scores, including binary and macro F1.
-
-The runs use different flights and predictors. The feature-selected scorer accepts only `FSL` predictions. Keep private answer keys out of this archive.
+See the [feature-selected comparison summary](feature_selected_comparison.md) for the ML, Sol, and Luna scores, including binary and macro F1. Keep private answer keys out of this archive.
 
 ## Archive the feature-selected predictions
 

@@ -12,7 +12,7 @@ The feature-selected PyTorch model from section 6 of [`thirdtimesthecharm.ipynb`
 
 **ML led on average precision and binary F1. Sol led on macro F1** because its higher F1 for non-delayed flights offset its lower F1 for delayed flights. Sol's delay flags were more precise than ML's at 0.50, but Sol caught only **11.0%** of actual delays versus **65.5%** for ML. Luna caught **3.7%**. For context, a ranking with no predictive signal has an average-precision baseline of approximately **0.0675**, the positive-class rate.
 
-This is a **retrospective** comparison: the features include actual departure time and weather from that hour, so the scores don't measure pre-departure forecast performance. The neural network fit on its training fold; each LLM got 12 labeled examples in its prompt. The December `FNL` runs are not included.
+This is a **retrospective** comparison: the features include actual departure time and weather from that hour, so the scores don't measure pre-departure forecast performance. The neural network fit on its training fold; each LLM got 12 labeled examples in its prompt.
 
 ## Reproduce the scores
 

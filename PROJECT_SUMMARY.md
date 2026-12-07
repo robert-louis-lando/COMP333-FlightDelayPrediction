@@ -2,7 +2,7 @@
 
 This project builds a 2024 flight-and-weather dataset and uses it to study whether a flight **departs at least 15 minutes after its scheduled departure**. The binary target is the Bureau of Transportation Statistics (BTS) field `DepDel15`. It measures whether the flight left late, not whether it arrived late or whether weather caused the delay.
 
-The repo contains a data pipeline, a notebook that compares four ways to prepare the data for the same neural network, and scripts and outputs for few-shot experiments with two language models, Sol and Luna. The notebook and the checked-in LLM predictions use **different protocols** and should not be scored against each other.
+The repo contains a data pipeline, a notebook that compares four ways to prepare the data for the same neural network, and a few-shot comparison of the feature-selected model with two language models, Sol and Luna.
 
 ## Data pipeline
 
@@ -31,14 +31,11 @@ The main output is `data/staging/08_integrated/flights_airports_weather_2024.par
 
 All four variants exclude `WeatherDelay` as a predictor and use a stratified random 80/20 train/test split on their eligible rows. Training uses a class-weighted loss to address imbalance and early stopping on validation average precision. The notebook compares training loss and reports binary and macro F1 at a 0.50 cutoff. Because cleaning changes which flights are eligible, the four variants do not necessarily evaluate on identical rows.
 
-## Two LLM experiments
+## Feature-selected LLM comparison
 
-Both experiments use a handful of labeled examples (12: four delayed, eight not delayed). The [few-shot runner](scripts/run_fewshot_pi.py) sends unlabeled flights to Sol or Luna in batches, validates the returned probabilities, assigns classes at 0.50, and resumes from saved rows if interrupted.
+The comparison uses a fixed 10,000-row sample from the notebook's feature-selected test split (`FSL…`). The neural network and both LLMs receive the same 13 underlying predictors, including actual departure time and weather from that hour. The [few-shot runner](scripts/run_fewshot_pi.py) sends unlabeled flights and 12 labeled examples (four delayed, eight not delayed) to each LLM, validates its probabilities, and resumes from saved rows if interrupted.
 
-| Protocol | Inputs and status |
-| --- | --- |
-| **December pre-departure (`FNL…`)** | 10,000 December flights with schedule information and origin/destination weather available by a cutoff one hour before scheduled departure. [Sol](results/SOL/) and [Luna](results/LUNA/) each have a checked-in feature CSV, labeled examples, prompt, prediction CSV, run notes, and metadata. Both runs are complete, but the predictions were **not scored**. |
-| **Feature-selected retrospective (`FSL…`)** | A fixed 10,000-row sample from the notebook's feature-selected test split. The neural network and both LLMs receive the same 13 underlying predictors, including actual departure time and weather from that hour. The notebook exports the ML probabilities; the scorer verifies matching IDs before reading the answer key and reports average precision, plus precision, recall, binary F1, and macro F1 at 0.50. See the [completed three-way comparison](results/feature_selected_comparison.md). |
+The notebook exports the ML probabilities, and the scorer verifies matching IDs before reading the answer key. It reports average precision plus precision, recall, binary F1, and macro F1 at 0.50. See the [completed three-way comparison](results/feature_selected_comparison.md).
 
 The [feature-selected holdout guide](notebooks/feature_selected_holdout.md) explains how to prepare the CSVs, run both LLMs, export the notebook's predictions, and score them. The holdout's answer key and source-row map are kept in ignored files separate from the LLM inputs. The neural network learns from its training fold; the LLMs get only the 12 examples, so matching the predictors does not mean matching the amount of training data.
 
@@ -46,7 +43,6 @@ The [feature-selected holdout guide](notebooks/feature_selected_holdout.md) expl
 
 - **The notebook is retrospective.** Actual departure time isn't known when making a pre-departure forecast, and the last weather report in that hour can come after the flight has left. Neither the notebook nor the feature-selected comparison measures real-time forecasting performance.
 - **The training population is restricted.** The pipeline selects flights using recorded delay causes and keeps only the ten busiest origins after filtering. Results on those rows do not necessarily generalize to all flights, airports, or years.
-- **The December outputs are not a leaderboard.** They contain predictions, not accuracy measurements, and they cannot be passed to the feature-selected scorer as a substitute for `FSL…` predictions.
 
 ## Where to start
 
