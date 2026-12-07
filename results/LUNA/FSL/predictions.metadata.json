@@ -1,0 +1,15 @@
+{
+  "input_sha256": "34f941080dd7d70a3d82d01926b64a362dcc7c08e2470abe547ae537c337d23a",
+  "examples_sha256": "a763aceaff096a55dbf2607b0de0f97e122fa9968a666ae407b2b8e2a8faf41c",
+  "prompt_sha256": "6faed9971d1fda6354c3f426cc07b8425dc3eff38c37713101842d9a2962fb87",
+  "model": "openai-codex/gpt-6-luna",
+  "thinking": "low",
+  "batch_size": 200,
+  "classification_cutoff": "0.50",
+  "output_columns": [
+    "flight_id",
+    "prob_dep_delay_ge_15",
+    "predicted_dep_delay_ge_15"
+  ],
+  "started_utc": "2026-12-07T19:18:14.439403+00:00"
+}

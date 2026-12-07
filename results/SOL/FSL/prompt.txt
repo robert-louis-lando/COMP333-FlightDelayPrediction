@@ -1,0 +1,10 @@
+Estimate the probability that each unlabeled 2024 flight departed at least 15 minutes after schedule (BTS DepDel15). Use the supplied predictors and labeled training examples directly. This is retrospective classification: DepTime is actual local departure (HHMM), and the weather was matched to its hour. Scheduled departure is not supplied. Do not treat this as a pre-departure forecast.
+
+The first CSV section has 12 labeled examples from the ML model's fit fold. DepDel15=1 means at least 15 minutes late; 0 means less than 15 minutes late, on time, or early. Analyze the examples, but don't assume their deliberately enriched positive proportion is the population rate. Never output example IDs.
+
+The second section has unlabeled held-out rows with the same 13 predictors the ML model received before scaling and one-hot encoding. Airport sequence IDs are categorical; weekday is 0 for Monday through 6 for Sunday. Temperature and dew point are in Celsius, visibility in km, wind in m/s, pressure in hPa, precipitation in mm, and relative humidity in percent. Judge each test row separately. Do not fit a model, use the row order or flight_id as a predictor, run code, or look up outcomes. A blank value means missing, not zero.
+
+Return CSV only, with the exact header:
+flight_id,prob_dep_delay_ge_15
+
+Return every test ID exactly once, unchanged and in input order, with a numeric probability between 0 and 1. The runner computes the 0/1 class at a 0.50 cutoff. Do not return Markdown or any other text.
