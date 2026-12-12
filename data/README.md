@@ -1,6 +1,8 @@
 # Pipeline data sources
 
-Raw downloads and generated datasets are not checked into Git. To recreate them, install `pandas` and `pyarrow`, then run `python scripts/run_pipeline.py` from the repository root. The downloader reuses files that are already present.
+The final integrated dataset used by the [ML notebook](../notebooks/thirdtimesthecharm.ipynb), `data/staging/08_integrated/flights_airports_weather_2024.parquet`, is the only dataset versioned in Git. Raw downloads, intermediate outputs, and private evaluation data are ignored.
+
+To recreate the pipeline outputs, install `pandas` and `pyarrow`, then run `python scripts/run_pipeline.py` from the repository root. The downloader reuses files that are already present.
 
 ## Initial downloads
 

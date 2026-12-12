@@ -1,3 +1,10 @@
 .venv
 /data/*
 !/data/README.md
+
+# Track only the final integrated dataset used by the ML notebook.
+!/data/staging/
+/data/staging/*
+!/data/staging/08_integrated/
+/data/staging/08_integrated/*
+!/data/staging/08_integrated/flights_airports_weather_2024.parquet
